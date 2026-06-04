@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruba P | Full Stack Developer & Product Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF8F4;--ink:#1A1814;--ink-light:#6B6860;--ink-faint:#C8C5BE;
+  --blush:#F2E8DF;--rose:#C17B5C;--rose-light:#E8C4AD;--white:#FFFFFF;
+  --border:rgba(26,24,20,0.10);
+  --fd:'DM Serif Display',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(250,248,244,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fd);font-size:20px;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:13px;font-weight:500;padding:9px 22px;border-radius:100px;background:var(--ink);color:var(--white);text-decoration:none;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--rose);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-80px;width:600px;height:600px;background:radial-gradient(circle,var(--rose-light) 0%,transparent 70%);opacity:.3;pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%}
+.hero-label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.hero-label::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.hero h1{font-family:var(--fd);font-size:clamp(40px,5vw,66px);line-height:1.08;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero-desc{font-size:16px;color:var(--ink-light);line-height:1.75;max-width:420px;margin-bottom:40px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{padding:13px 30px;border-radius:100px;background:var(--ink);color:var(--white);font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;border:1.5px solid var(--ink)}
+.btn-primary:hover{background:var(--rose);border-color:var(--rose);transform:translateY(-2px)}
+.btn-outline{padding:13px 30px;border-radius:100px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-visual{display:flex;flex-direction:column;gap:14px}
+.hcard{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 24px;transition:transform .2s}
+.hcard:hover{transform:translateY(-3px)}
+.hcard-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.hcard-value{font-family:var(--fd);font-size:28px;color:var(--ink)}
+.hcard-sub{font-size:13px;color:var(--ink-light);margin-top:2px}
+.hcards-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hcard.dark{background:var(--ink)}
+.hcard.dark .hcard-label{color:rgba(255,255,255,.4)}
+.hcard.dark .hcard-value{color:var(--white)}
+.hcard.dark .hcard-sub{color:rgba(255,255,255,.5)}
+
+/* SECTIONS */
+section{padding:100px 48px}
+.si{max-width:1100px;margin:0 auto}
+.stag{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.stag::before{content:'';display:block;width:20px;height:1px;background:var(--rose)}
+.stitle{font-family:var(--fd);font-size:clamp(26px,3.5vw,42px);letter-spacing:-.5px;line-height:1.15;margin-bottom:52px}
+
+/* ABOUT */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.about-text p{color:var(--ink-light);margin-bottom:16px;font-size:15.5px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.stat-box{padding:20px;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.stat-num{font-family:var(--fd);font-size:32px;color:var(--ink)}
+.stat-label{font-size:12px;color:var(--ink-light);margin-top:4px}
+.skills-side h3{font-family:var(--fd);font-size:20px;margin-bottom:20px}
+.sg{margin-bottom:24px}
+.sg-title{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.stags-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.stag-pill{font-size:13px;padding:6px 14px;border:1px solid var(--border);border-radius:100px;color:var(--ink-light);background:var(--white);transition:all .2s;cursor:default}
+.stag-pill:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.stag-pill.hi{background:var(--blush);border-color:var(--rose-light);color:var(--rose)}
+
+/* EXPERIENCE */
+#experience{background:var(--cream)}
+.exp-item{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:32px 0;border-bottom:1px solid var(--border)}
+.exp-date{font-size:13px;color:var(--ink-faint);padding-top:4px}
+.exp-content h3{font-family:var(--fd);font-size:19px;margin-bottom:4px}
+.exp-co{font-size:13px;color:var(--rose);margin-bottom:10px;font-weight:500}
+.exp-desc{font-size:14px;color:var(--ink-light);line-height:1.65}
+
+/* PROJECTS */
+#projects{background:var(--white)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj-card{border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s;background:var(--white)}
+.proj-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.07)}
+.proj-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.pt-cake{background:linear-gradient(135deg,#FBF0EA,#F5D5C0)}
+.pt-nnmart{background:linear-gradient(135deg,#EDF2FB,#D5E3F5)}
+.proj-body{padding:24px 26px 28px}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.proj-tag{font-size:11px;padding:4px 10px;border-radius:100px;background:var(--cream);color:var(--ink-light);border:1px solid var(--border)}
+.proj-body h3{font-family:var(--fd);font-size:21px;margin-bottom:8px}
+.proj-body p{font-size:14px;color:var(--ink-light);line-height:1.65;margin-bottom:20px}
+.proj-link{font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s,color .2s}
+.proj-link:hover{color:var(--rose);gap:10px}
+.mern-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;background:var(--ink);color:var(--white);padding:4px 10px;border-radius:100px;margin-bottom:14px}
+
+/* PAPERS */
+#papers{background:var(--ink)}
+#papers .stag{color:var(--rose-light)}
+#papers .stag::before{background:var(--rose-light)}
+#papers .stitle{color:var(--white)}
+.paper-list{display:flex;flex-direction:column;gap:16px}
+.paper-card{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.paper-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.paper-num{font-family:var(--fd);font-size:28px;color:rgba(255,255,255,.15);line-height:1;padding-top:4px}
+.paper-title{font-family:var(--fd);font-size:18px;color:var(--white);margin-bottom:8px;line-height:1.35}
+.paper-venue{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6}
+.paper-date{display:inline-block;margin-top:10px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-light)}
+
+/* CONTACT */
+#contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info p{color:var(--ink-light);font-size:15.5px;margin-bottom:32px;line-height:1.75}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;align-items:center;gap:14px;padding:15px 20px;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--ink);transition:all .2s;background:var(--cream)}
+.cl:hover{border-color:var(--ink);background:var(--ink);color:var(--white);transform:translateX(4px)}
+.cl-icon{font-size:16px;width:20px;flex-shrink:0;text-align:center}
+.cl-text{font-size:14px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint)}
+.fg input,.fg textarea{padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--cream);color:var(--ink);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .2s;resize:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--ink)}
+.form-submit{padding:13px 30px;border-radius:100px;background:var(--ink);color:var(--white);font-size:14px;font-weight:500;border:none;cursor:pointer;transition:background .2s,transform .15s;align-self:flex-start}
+.form-submit:hover{background:var(--rose);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--cream);border-top:1px solid var(--border);padding:28px 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-name{font-family:var(--fd);font-size:18px;color:var(--ink)}
+.footer-copy{font-size:13px;color:var(--ink-faint)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:var(--ink-light);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--rose)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-text{animation:fadeUp .7s ease both .1s}
+.hero-visual{animation:fadeUp .7s ease both .35s}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  .nav-links,.nav-cta{display:none}
+  section,.hero{padding:80px 20px}
+  footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}
+  .hero-inner,.about-grid,.proj-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .hcards-row{grid-template-columns:1fr 1fr}
+  .exp-item{grid-template-columns:1fr;gap:6px}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Kiruba P.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#papers">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:kirubakirubap@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label">Open to new projects</div>
+      <h1>Hello, I’m<br><em>Kiruba</em><br>— building web products that work.</h1>
+      <p class="hero-desc">I’m a full stack developer from Dindigul, Tamil Nadu. I turn research, design, and small-business ideas into functional web experiences that are easy to use and easy to manage.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">See my projects</a>
+        <a href="#contact" class="btn-outline">Let’s chat</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hcard">
+        <div class="hcard-label">Current status</div>
+        <div class="hcard-value">Open for freelance or full-time work</div>
+        <div class="hcard-sub">Junior Full Stack Developer · Dindigul, TN</div>
+      </div>
+      <div class="hcards-row">
+        <div class="hcard dark">
+          <div class="hcard-label">Internships</div>
+          <div class="hcard-value">3</div>
+          <div class="hcard-sub">Web · UI/UX · Data</div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-label">Papers</div>
+          <div class="hcard-value">2</div>
+          <div class="hcard-sub">AI & IoT focus</div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-label">What I enjoy</div>
+        <div class="hcard-value" style="font-size:17px;line-height:1.6">Clean UI, fast APIs, and products people trust.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="stag">About me</div>
+        <h2 class="stitle" style="margin-bottom:24px">I build simple digital products with real impact.</h2>
+        <p>Hi, I’m Kiruba — a full stack developer with an MCA and a love for practical web applications. I work with startups, students, and local businesses to turn ideas into reliable web experiences.</p>
+        <p>My journey includes 3 internships in web development, UI/UX design, and Python data analytics. I also launched a MERN stack store app for my handmade cake business, improving customer ordering and order tracking.</p>
+        <p>I’ve published research in AI and IoT, and I enjoy using that problem-solving mindset to build user-friendly tools and dashboards.</p>
+        <div class="about-stats">
+          <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Internships</div></div>
+          <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Projects launched</div></div>
+          <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Research papers</div></div>
+          <div class="stat-box"><div class="stat-num">9+</div><div class="stat-label">Certifications</div></div>
+        </div>
+      </div>
+      <div class="skills-side">
+        <h3>Skills & tools</h3>
+        <div class="sg">
+          <div class="sg-title">Frontend</div>
+          <div class="stags-wrap">
+            <span class="stag-pill hi">React.js</span>
+            <span class="stag-pill hi">JavaScript ES6+</span>
+            <span class="stag-pill">HTML5</span>
+            <span class="stag-pill">CSS3</span>
+            <span class="stag-pill">Bootstrap</span>
+          </div>
+        </div>
+        <div class="sg">
+          <div class="sg-title">Backend & Database</div>
+          <div class="stags-wrap">
+            <span class="stag-pill hi">Node.js</span>
+            <span class="stag-pill hi">Express.js</span>
+            <span class="stag-pill hi">MongoDB</span>
+            <span class="stag-pill">PHP</span>
+            <span class="stag-pill">MySQL</span>
+          </div>
+        </div>
+        <div class="sg">
+          <div class="sg-title">Design & Analytics</div>
+          <div class="stags-wrap">
+            <span class="stag-pill">Figma</span>
+            <span class="stag-pill">Python</span>
+            <span class="stag-pill">Pandas</span>
+            <span class="stag-pill">Git / GitHub</span>
+            <span class="stag-pill">VS Code</span>
+            <span class="stag-pill">Excel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="si">
+    <div class="stag">Experience</div>
+    <h2 class="stitle">Where I've worked.</h2>
+    <div>
+      <div class="exp-item">
+        <div class="exp-date">Nov 2025 – Feb 2026</div>
+        <div class="exp-content">
+          <h3>Website Design & Development Intern</h3>
+          <div class="exp-co">Internship Studio (iStudio) · ISO 9001:2015 Certified</div>
+          <div class="exp-desc">Developed and deployed 3+ responsive websites end-to-end using HTML5, CSS3 and JavaScript. Reduced page load time through asset optimisation. Awarded both Certificate of Internship and Certificate of Training.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">Jul – Aug 2025</div>
+        <div class="exp-content">
+          <h3>UI/UX Design Intern</h3>
+          <div class="exp-co">NoviTech R&D Private Limited</div>
+          <div class="exp-desc">Completed a 30-day UI/UX MasterClass. Designed 5+ wireframes and interactive prototypes in Figma. Conducted user research with 10+ participants to improve product flows and interface clarity.</div>
+        </div>
+      </div>
+      <div class="exp-item" style="border-bottom:none">
+        <div class="exp-date">May – Jun 2025</div>
+        <div class="exp-content">
+          <h3>Data Analytics with Python Intern</h3>
+          <div class="exp-co">Jestech Solutions, Madurai</div>
+          <div class="exp-desc">Analysed 3 real-world datasets using Pandas and Matplotlib, visualising trends across 1,000+ records to generate actionable business insights. Certificate No: JTMDU894.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="si">
+    <div class="stag">Projects</div>
+    <h2 class="stitle">Things I've built.</h2>
+    <div class="proj-grid">
+
+      <!-- Cake Fairy -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-cake">🎂</div>
+        <div class="proj-body">
+          <div class="mern-badge">⬡ MERN Stack</div>
+          <div class="proj-tags">
+            <span class="proj-tag">React.js</span>
+            <span class="proj-tag">Node.js</span>
+            <span class="proj-tag">Express.js</span>
+            <span class="proj-tag">MongoDB</span>
+          </div>
+          <h3>The Cake Fairy</h3>
+          <p>Full-stack online ordering app for homemade cakes and brownies. Built with React, Node.js, Express, and MongoDB. Features product catalog, cart checkout, order management, and customer login.</p>
+          <a href="https://github.com/kiruba017" target="_blank" class="proj-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- NNMART -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-nnmart">🛍️</div>
+        <div class="proj-body">
+          <div style="height:28px;margin-bottom:14px"></div>
+          <div class="proj-tags">
+            <span class="proj-tag">PHP</span>
+            <span class="proj-tag">MySQL</span>
+            <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">HTML / CSS</span>
+          </div>
+          <h3>NNMART – Apparel System</h3>
+          <p>Web-based apparel system for 200+ products. Built with PHP, MySQL, and JavaScript to simplify inventory tracking, order processing, and admin reporting for a retail business.</p>
+          <a href="#contact" class="proj-link">Talk about your project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAPERS -->
+<section id="papers">
+  <div class="si">
+    <div class="stag">Research</div>
+    <h2 class="stitle">Published papers.</h2>
+    <div class="paper-list">
+      <div class="paper-card">
+        <div class="paper-num">01</div>
+        <div>
+          <div class="paper-title">An AI-Enabled IoT Based Smart Forest Fire Detection and Early Warning System</div>
+          <div class="paper-venue">International Conference on Impact of AI in Sports and Computing · Arul Anandar College (Autonomous), Madurai</div>
+          <div class="paper-date">February 2026</div>
+        </div>
+      </div>
+      <div class="paper-card">
+        <div class="paper-num">02</div>
+        <div>
+          <div class="paper-title">AI-Enabled IoT Alert System for Traffic Control in Smart Cities</div>
+          <div class="paper-venue">AICTE-VAANI 2-Day National Level Technical Conference on AI and Data Science in Tamil · SRM Madurai College for Engineering & Technology</div>
+          <div class="paper-date">December 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="stag">Contact</div>
+        <h2 class="stitle" style="margin-bottom:20px">Let's work<br>together.</h2>
+        <p>I'm open to full-time roles, freelance projects, and collaborations. If you're looking for a junior full stack developer who ships real products — let's talk.</p>
+        <div class="contact-links">
+          <a href="mailto:kirubakirubap@gmail.com" class="cl">
+            <span class="cl-icon">✉</span>
+            <span class="cl-text">kirubakirubap@gmail.com</span>
+          </a>
+          <a href="tel:9361003511" class="cl">
+            <span class="cl-icon">☎</span>
+            <span class="cl-text">+91 9361003511</span>
+          </a>
+          <a href="https://linkedin.com/in/kiruba-p" target="_blank" class="cl">
+            <span class="cl-icon">in</span>
+            <span class="cl-text">linkedin.com/in/kiruba-p</span>
+          </a>
+          <a href="https://github.com/kiruba017" target="_blank" class="cl">
+            <span class="cl-icon">⌥</span>
+            <span class="cl-text">github.com/kiruba017</span>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="fg">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Subject</label>
+          <input type="text" placeholder="Job opportunity / Freelance project">
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell me about the role or project..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="sub-btn">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Kiruba P.</div>
+  <div class="footer-copy">© 2026 · Full Stack Developer · Dindigul, TN</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#papers">Research</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('sub-btn');
+  btn.textContent='Sending...'; btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Sent ✓'; btn.style.background='#3B6D11';
+    setTimeout(()=>{btn.textContent='Send message';btn.style.background='';btn.disabled=false;e.target.reset()},2500);
+  },1000);
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.exp-item,.proj-card,.paper-card,.stat-box,.stag-pill').forEach(el=>{
+  el.style.opacity='0'; el.style.transform='translateY(18px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
